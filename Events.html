@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>CloudForce Sky - Webinars & Events</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .cloud-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cloud-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 30%, rgba(255,255,255,0.08) 0%, transparent 50%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .filter-chip {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-chip:hover {
+            transform: translateY(-2px);
+        }
+        
+        .filter-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .webinar-card {
+            transition: all 0.3s ease;
+        }
+        
+        .webinar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Hero Section -->
+    <section class="cloud-bg py-20 relative">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center text-white">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">Webinars & Events</h1>
+                <p class="text-xl text-white/90 max-w-3xl mx-auto">
+                    Join our expert-led sessions covering cloud computing, DevOps, software development, and emerging technologies. Learn, network, and grow with CloudForce Sky.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Theme Banner -->
+    <section class="py-12 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-purple-200">
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    <div>
+                        <div class="inline-block px-3 py-1 bg-purple-600 text-white text-sm font-semibold rounded-full mb-3">
+                            2025 THEME
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Software Development Lifecycle (SDLC)</h2>
+                        <p class="text-gray-600 text-lg">Mastering the complete journey from requirements to deployment</p>
+                    </div>
+                    <button class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-xl transition-all">
+                        View Series
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <section class="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex space-x-1 py-4 overflow-x-auto">
+                <button onclick="showTab('upcoming')" id="tab-upcoming" class="tab-active px-6 py-3 rounded-lg font-semibold whitespace-nowrap transition-all">
+                    Upcoming
+                </button>
+                <button onclick="showTab('past')" id="tab-past" class="px-6 py-3 rounded-lg font-semibold text-gray-600 hover:bg-gray-100 whitespace-nowrap transition-all">
+                    Past Webinars
+                </button>
+                <button onclick="showTab('schedule')" id="tab-schedule" class="px-6 py-3 rounded-lg font-semibold text-gray-600 hover:bg-gray-100 whitespace-nowrap transition-all">
+                    Full Schedule
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap gap-3 items-center">
+                <span class="text-gray-600 font-semibold">Filter by:</span>
+                
+                <!-- Topic Filters -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterWebinars('all')" class="filter-chip filter-active px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        All
+                    </button>
+                    <button onclick="filterWebinars('aws')" class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        AWS
+                    </button>
+                    <button onclick="filterWebinars('azure')" class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        Azure
+                    </button>
+                    <button onclick="filterWebinars('devops')" class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        DevOps
+                    </button>
+                    <button onclick="filterWebinars('sdlc')" class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        SDLC
+                    </button>
+                    <button onclick="filterWebinars('kubernetes')" class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        Kubernetes
+                    </button>
+                    <button onclick="filterWebinars('security')" class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        Security
+                    </button>
+                    <button onclick="filterWebinars('ai-ml')" class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">
+                        AI/ML
+                    </button>
+                </div>
+
+                <!-- Search -->
+                <div class="ml-auto">
+                    <input type="text" id="searchInput" placeholder="Search webinars..." 
+                        class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        onkeyup="searchWebinars()">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Webinars Tab -->
+    <section id="upcoming-section" class="py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold gradient-text mb-8">Upcoming Webinars</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6" id="upcoming-container">
+                <!-- Upcoming Webinar 1 -->
+                <div class="webinar-card bg-white rounded-2xl overflow-hidden shadow-lg" data-topic="sdlc" data-series="2025">
+                    <div class="relative h-48 bg-gradient-to-br from-blue-500 to-purple-600">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-sm font-bold">UPCOMING</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-white opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded">SDLC Series</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded">DevOps</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">CI/CD Best Practices for Modern Applications</h3>
+                        <p class="text-gray-600 mb-4">Learn how to implement robust continuous integration and deployment pipelines using modern tools and practices.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                                </svg>
+                                <span>December 20, 2025</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                </svg>
+                                <span>6:00 PM EAT</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full"></div>
+                                <span class="text-sm font-semibold text-gray-700">John Doe</span>
+                            </div>
+                            <button class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:shadow-lg transition-all">
+                                Register
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Webinar 2 -->
+                <div class="webinar-card bg-white rounded-2xl overflow-hidden shadow-lg" data-topic="kubernetes" data-series="standalone">
+                    <div class="relative h-48 bg-gradient-to-br from-indigo-500 to-pink-600">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-sm font-bold">UPCOMING</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-white opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-2 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded">Kubernetes</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Kubernetes Security: From Basics to Advanced</h3>
+                        <p class="text-gray-600 mb-4">Deep dive into securing your Kubernetes clusters with network policies, RBAC, and security best practices.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                                </svg>
+                                <span>January 15, 2026</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                </svg>
+                                <span>6:00 PM EAT</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gradient-to-br from-indigo-400 to-pink-500 rounded-full"></div>
+                                <span class="text-sm font-semibold text-gray-700">Jane Smith</span>
+                            </div>
+                            <button class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:shadow-lg transition-all">
+                                Register
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Webinars Tab (Hidden by default) -->
+    <section id="past-section" class="py-12 hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold gradient-text mb-8">Past Webinars</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6" id="past-container">
+                <!-- Past Webinar 1 -->
+                <div class="webinar-card bg-white rounded-2xl overflow-hidden shadow-lg" data-topic="sdlc" data-series="2025">
+                    <div class="relative h-40 bg-gradient-to-br from-gray-700 to-gray-900">
+                        <img src="https://img.youtube.com/vi/e5Dkdj2rreA/maxresdefault.jpg" alt="Webinar thumbnail" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors shadow-xl" onclick="location.href='https://youtu.be/e5Dkdj2rreA?si=GiPzf1QqOImxO9WQ'">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-gray-900/80 text-white px-2 py-1 rounded text-xs font-semibold">45:32</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded">SDLC Series</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Requirements Gathering & Analysis</h3>
+                        <p class="text-gray-600 text-sm mb-3">Understanding stakeholder needs and translating them into technical requirements.</p>
+                        <div class="flex items-center text-xs text-gray-500 mb-3">
+                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                            </svg>
+                            <span>November 10, 2025</span>
+                        </div>
+                        <button onclick="window.open('https://youtu.be/e5Dkdj2rreA?si=GiPzf1QqOImxO9WQ')" class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors">
+                            Watch on YouTube
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Past Webinar 5 -->
+                <div class="webinar-card bg-white rounded-2xl overflow-hidden shadow-lg" data-topic="security" data-series="standalone">
+                    <div class="relative h-40 bg-gradient-to-br from-red-500 to-pink-600">
+                        <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="Webinar thumbnail" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors shadow-xl">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-gray-900/80 text-white px-2 py-1 rounded text-xs font-semibold">1:15:30</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded">Security</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Cloud Security Best Practices</h3>
+                        <p class="text-gray-600 text-sm mb-3">Implementing robust security measures across AWS, Azure, and GCP environments.</p>
+                        <div class="flex items-center text-xs text-gray-500 mb-3">
+                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                            </svg>
+                            <span>July 12, 2025</span>
+                        </div>
+                        <button onclick="window.open('https://youtube.com/watch?v=VIDEO_ID', '_blank')" class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors">
+                            Watch on YouTube
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Past Webinar 6 -->
+                <div class="webinar-card bg-white rounded-2xl overflow-hidden shadow-lg" data-topic="ai-ml" data-series="standalone">
+                    <div class="relative h-40 bg-gradient-to-br from-purple-500 to-indigo-600">
+                        <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="Webinar thumbnail" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors shadow-xl">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-gray-900/80 text-white px-2 py-1 rounded text-xs font-semibold">58:45</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded">AI/ML</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Machine Learning on AWS SageMaker</h3>
+                        <p class="text-gray-600 text-sm mb-3">Building, training, and deploying ML models at scale using AWS SageMaker.</p>
+                        <div class="flex items-center text-xs text-gray-500 mb-3">
+                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                            </svg>
+                            <span>June 8, 2025</span>
+                        </div>
+                        <button onclick="window.open('https://youtube.com/watch?v=VIDEO_ID', '_blank')" class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors">
+                            Watch on YouTube
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-8">
+                <button class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-xl transition-all">
+                    Load More Webinars
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Tab (Hidden by default) -->
+    <section id="schedule-section" class="py-12 hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold gradient-text mb-8">2025 Webinar Schedule</h2>
+            
+            <!-- Timeline -->
+            <div class="space-y-8">
+                <!-- January -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                            JAN
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 ml-4">January 2025</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="flex-shrink-0 w-12 text-center">
+                                <div class="text-2xl font-bold text-purple-600">15</div>
+                                <div class="text-xs text-gray-500">WED</div>
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-gray-900">Kubernetes Security: From Basics to Advanced</h4>
+                                <p class="text-sm text-gray-600">Deep dive into securing your Kubernetes clusters</p>
+                                <div class="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                                    <span class="flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                        </svg>
+                                        6:00 PM EAT
+                                    </span>
+                                    <span class="px-2 py-1 bg-indigo-100 text-indigo-700 rounded font-semibold">Kubernetes</span>
+                                </div>
+                            </div>
+                            <button class="flex-shrink-0 text-purple-600 font-semibold hover:text-purple-700">
+                                Register →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- February -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                            FEB
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 ml-4">February 2025</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="flex-shrink-0 w-12 text-center">
+                                <div class="text-2xl font-bold text-purple-600">12</div>
+                                <div class="text-xs text-gray-500">WED</div>
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-gray-900">Testing in SDLC: Unit to E2E Testing</h4>
+                                <p class="text-sm text-gray-600">Comprehensive testing strategies for modern applications</p>
+                                <div class="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                                    <span class="flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                        </svg>
+                                        6:00 PM EAT
+                                    </span>
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded font-semibold">SDLC Series</span>
+                                </div>
+                            </div>
+                            <button class="flex-shrink-0 text-purple-600 font-semibold hover:text-purple-700">
+                                Register →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- March -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                            MAR
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 ml-4">March 2025</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="flex-shrink-0 w-12 text-center">
+                                <div class="text-2xl font-bold text-purple-600">19</div>
+                                <div class="text-xs text-gray-500">WED</div>
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-gray-900">Deployment Strategies & Blue-Green Deployments</h4>
+                                <p class="text-sm text-gray-600">Zero-downtime deployment techniques for production systems</p>
+                                <div class="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                                    <span class="flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                        </svg>
+                                        6:00 PM EAT
+                                    </span>
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded font-semibold">SDLC Series</span>
+                                </div>
+                            </div>
+                            <button class="flex-shrink-0 text-purple-600 font-semibold hover:text-purple-700">
+                                Register →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Schedule -->
+            <div class="mt-12 text-center">
+                <button class="bg-white border-2 border-purple-600 text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-all inline-flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Download Full Schedule (PDF)</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600">
+        <div class="max-w-4xl mx-auto px-6 text-center text-white">
+            <h2 class="text-4xl font-bold mb-6">Never Miss a Webinar</h2>
+            <p class="text-xl text-white/90 mb-8">
+                Subscribe to our calendar and get reminders for upcoming sessions
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:shadow-2xl transform hover:scale-105 transition-all">
+                    Subscribe to Calendar
+                </button>
+                <button class="bg-white/20 backdrop-blur-sm border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/30 transition-all">
+                    Join Community
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with YouTube Channel -->
+    <footer class="py-12 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-bold mb-2">Find Us on YouTube</h3>
+                <p class="text-gray-400 mb-6">Watch all our webinars and tutorials on our official channel</p>
+                <a href="https://youtube.com/@cloudforceskyke" target="_blank" class="inline-flex items-center space-x-3 bg-red-600 px-8 py-4 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                    <span>Visit CloudForce Sky Kenya</span>
+                </a>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 CloudForce Sky. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        function showTab(tabName) {
+            // Hide all sections
+            document.getElementById('upcoming-section').classList.add('hidden');
+            document.getElementById('past-section').classList.add('hidden');
+            document.getElementById('schedule-section').classList.add('hidden');
+            
+            // Remove active class from all tabs
+            document.getElementById('tab-upcoming').classList.remove('tab-active');
+            document.getElementById('tab-past').classList.remove('tab-active');
+            document.getElementById('tab-schedule').classList.remove('tab-active');
+            
+            // Show selected section and activate tab
+            if (tabName === 'upcoming') {
+                document.getElementById('upcoming-section').classList.remove('hidden');
+                document.getElementById('tab-upcoming').classList.add('tab-active');
+            } else if (tabName === 'past') {
+                document.getElementById('past-section').classList.remove('hidden');
+                document.getElementById('tab-past').classList.add('tab-active');
+            } else if (tabName === 'schedule') {
+                document.getElementById('schedule-section').classList.remove('hidden');
+                document.getElementById('tab-schedule').classList.add('tab-active');
+            }
+        }
+
+        // Filter functionality
+        let currentFilter = 'all';
+
+        function filterWebinars(topic) {
+            currentFilter = topic;
+            
+            // Update filter chips
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('filter-active');
+            });
+            event.target.classList.add('filter-active');
+            
+            // Filter webinar cards
+            const cards = document.querySelectorAll('.webinar-card');
+            cards.forEach(card => {
+                const cardTopics = card.getAttribute('data-topic');
+                if (topic === 'all' || cardTopics.includes(topic)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Search functionality
+        function searchWebinars() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.webinar-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>

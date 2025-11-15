@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>CloudForce Sky - About Us</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .cloud-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cloud-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 30%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(255,255,255,0.06) 0%, transparent 50%);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+               
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+         .transition-width {
+    transition: width 0.3s ease;
+  }
+    </style>
+</head>
+
+<body class="flex flex-col gap-2 w-full bg-gray-50">
+    <!-- Hero Section  -->
+    <section class="relative h-[500px] cloud-bg bg-cover bg-center z-0">
+        <div class="absolute inset-0 flex items-center">
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="max-w-2xl">
+                    <h1 class="text-white text-6xl md:text-7xl font-bold mb-6">About Us</h1>
+                    <p class="text-white/90 text-lg md:text-xl leading-relaxed">
+                        Empowering cloud enthusiasts with knowledge, community, and opportunities to deliver innovative solutions to businesses worldwide.
+                    </p>
+                </div>
+            </div>
+        </div>
+   <div class="fixed right-6 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4 z-90" id="floating-buttons">
+  <!-- Join Community Button -->
+  <button
+    class="flex items-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-3  py-3 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all w-12 sm:w-auto"
+    data-button>
+    <svg class="w-4 h-5 " fill="none" stroke="currentColor" >
+      <path  stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+        d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+    </svg>
+    <span class="hidden sm:block">Join Community</span>
+  </button>
+
+  <!-- Support Us Button -->
+  <button
+    class="flex items-center space-x-2 bg-white text-gray-900 px-4 py-3 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all w-12 sm:w-auto"
+    data-button>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+    </svg>
+    <span class="hidden sm:block">Support Us</span>
+  </button>
+</div>
+    </section>
+
+    <!-- Making the World Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid sm:grid-cols-2 gap-10 items-center ">
+                <div>
+                    <h2 class="text-5xl font-bold mb-6 p-4 gradient-text">
+                        A Community of Cloud Enthusiasts
+                    </h2>
+                    <p class="text-gray-700 text-md leading-relaxed mb-8 p-4">
+                        CloudForce Sky brings together cloud enthusiasts passionate about cloud computing. We foster growth through collaborative learning, networking opportunities, and monthly expert-led webinars covering the latest in cloud technologies.
+                    </p>
+                    <div class="pl-6">
+                    <div class="border-l-2  border-gradient-to-b from-blue-500 to-purple-600 space-y-6 pl-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Expert-Led Webinars</h3>
+                            <p class="text-gray-600 text- ">Monthly sessions featuring industry experts sharing insights on AWS, Azure, GCP, DevOps, and emerging cloud technologies.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Collaborative Learning</h3>
+                            <p class="text-gray-600">Hands-on projects, study groups, and peer-to-peer knowledge sharing to accelerate your cloud journey.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Career Growth</h3>
+                            <p class="text-gray-600">Networking opportunities, mentorship programs, and resources to advance your cloud computing career.</p>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 relative">
+              
+                    <div class="grid md:grid-rows-2 gap-16 place-items-center ">
+                       
+                        <div class="relative h-56 w-[75%] sm:h-64 md:h-72 md:w-full lg:h-84 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center transform hover:scale-105 transition-transform duration-300">
+                            
+                               <img src="https://res.cloudinary.com/dwaet6cyt/image/upload/v1763207538/222523020_945becbd-045e-4667-a64c-e0cea89c0920_pegraz.svg"
+                                alt="CloudForceSky Community Webinars" class="h-full w-full object-cover">
+                                <!-- <p class="font-bold text-lg">Collaborative Learning</p> -->
+                           
+                        </div>
+
+                        <div class="relative items-end h-56 w-[75%] sm:h-64 md:h-72 md:w-full lg:h-84 rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition-transform duration-300 z-10" style="animation-delay: 0.1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 opacity-90"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-white">
+                                <div class="text-center">
+                                      <img src="https://res.cloudinary.com/dwaet6cyt/image/upload/v1763208399/black-man-using-laptop-_tnhnzi.avif"
+                                alt="CloudForceSky Community Webinars" class="w-full h-full object-fill">
+                                    <!-- <p class="font-bold text-xl">Cloud Challenges</p> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                     <div class="grid grid-rows-2 gap-2 place-items-center md:-mt-48 z-10">
+                       
+                        <div class="relative h-56 w-[75%] sm:h-64 md:h-72 md:w-full lg:h-96 rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition-transform duration-300 ">
+                            <img src="https://res.cloudinary.com/dwaet6cyt/image/upload/v1763207310/businesswoman-cha_1_kcmygn.jpg"
+                                alt="CloudForceSky Community Webinars" class="w-full h-full object-cover">
+
+                            <div class="absolute inset-0 bg-gradient-to-t from-purple-900/50 to-transparent"></div>
+                        </div>
+
+                        <div class="relative h-56 w-[75%] sm:h-64 md:h-72 md:w-full rounded-2xl overflow-hidden shadow-lg flex items-center justify-center transform hover:scale-105 transition-transform duration-300">
+                            
+                                <img src="https://res.cloudinary.com/dwaet6cyt/image/upload/v1763217802/group-technicians-doing-brainstorming-reconfiguring-server-farm_482257-118007_ds6tfr.jpg"
+                                alt="Collabotive Learning" class="w-full h-full object-cover ">
+                            
+                        </div>
+                    </div>
+ 
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Pillars Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold gradient-text mb-4">What We Offer</h2>
+                <p class="text-gray-600 text-lg">Building expertise through community-driven learning</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all transform hover:-translate-y-2 duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Monthly Webinars</h3>
+                    <p class="text-gray-600 mb-6">
+                        Expert-led sessions covering AWS, Azure, GCP, DevOps, Kubernetes, and emerging cloud technologies from industry leaders.
+                    </p>
+                    <a href="Events.html" class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-700">
+                        View Schedule
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all transform hover:-translate-y-2 duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Community Learning</h3>
+                    <p class="text-gray-600 mb-6">
+                        Collaborate on projects, share knowledge, and grow together with fellow cloud enthusiasts in a supportive environment.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-700">
+                        Join Community
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all transform hover:-translate-y-2 duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Business Solutions</h3>
+                    <p class="text-gray-600 mb-6">
+                        Apply your cloud expertise to real-world business challenges across various sectors and industries.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-700">
+                        Explore Projects
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold gradient-text mb-4">Meet Our Leaders</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Passionate individuals dedicated to building Kenya's premier cloud computing community
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Leader 1 -->
+                <div class="group relative">
+                    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 p-1 transform hover:scale-105 transition-all duration-300">
+                        <div class="bg-white rounded-xl p-8 h-full">
+                            <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:shadow-xl transition-shadow">
+                                <img src="/assets/Janet.jpg" class="rounded-full scale-95"></img>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 text-center mb-2">Janet Chesang</h3>
+                            <p class="text-purple-600 font-semibold text-center mb-4">Co-Founder | Cloud Engineer</p>
+                            <p class="text-gray-600 text-center text-sm leading-relaxed">
+                                Visionary leader with extensive cloud architecture experience, driving CloudForce Sky's mission to empower the next generation.
+                            </p>
+                            <div class="flex justify-center space-x-4 mt-6">
+                                <a href="https://x.com/janetchessy" class="text-gray-400 hover:text-black transition-colors">
+                                <svg class="w-5 h-5 text-black" viewBox="0 0 448 512">
+                                <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg>                                </a>
+                              
+                                <a href="https://www.linkedin.com/in/janet-chesang-4342a486/" class="text hover:text-[#0077B5] transition-colors">
+                                <svg class="w-5 h-5" viewBox="0 0 448 512" fill="#0077B5">
+                                <path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm5 170.2l66.5 0 0 213.8-66.5 0 0-213.8zm71.7-67.7a38.5 38.5 0 1 1 -77 0 38.5 38.5 0 1 1 77 0zM317.9 416l0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2-66.4 0z"/></svg>                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leader 2 -->
+                <div class="group relative">
+                    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 p-1 transform hover:scale-105 transition-all duration-300">
+                        <div class="bg-white rounded-xl p-8 h-full">
+                            <div class="w-24 h-24 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:shadow-xl transition-shadow">
+                                <img src="/assets/Macrine.jpg" class="rounded-full scale-95"></img>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 text-center mb-2">Marcrine Musimbi</h3>
+                            <p class="text-purple-600 font-semibold text-center mb-4">Co-Founder | Technical Consultant</p>
+                            <p class="text-gray-600 text-center text-sm leading-relaxed">
+                                Cloud & DevOps expert providing expert technical guidance and scalable cloud solutions.
+                            </p>
+                            <div class="flex justify-center space-x-4 mt-6">
+                                <a href="https://medium.com/@marcrinemm" class="text-gray-400 hover:text-black transition-colors">
+                                    <svg class="w-5 h-5" viewBox="0 0 448 512"><path fill="#000000" d="M369.4 32c43.4 0 78.6 35.2 78.6 78.6l0 83.8c-1.9-.1-3.8-.2-5.7-.2l-.4 0c-10 0-22.3 2.4-31.1 6.8-10 4.6-18.7 11.5-26 20.6-11.8 14.6-18.9 34.3-20.6 56.4-.1 .7-.1 1.3-.2 2s-.1 1.2-.1 1.9c-.1 1.2-.1 2.4-.1 3.6 0 1.9-.1 3.8 0 5.8 1.2 50.1 28.2 90.2 76.3 90.2 2.7 0 5.3-.1 7.9-.4l0 20.4c0 43.4-35.2 78.6-78.6 78.6L78.6 480C35.2 480 0 444.8 0 401.4L0 110.6C0 67.2 35.2 32 78.6 32l290.8 0zM82.3 138.9l.3 .1c13.2 3 19.8 7.4 19.8 23.4l0 187.2c0 16-6.7 20.4-19.9 23.4l-.3 .1 0 2.8 52.8 0 0-2.8-.3-.1c-13.2-3-19.9-7.4-19.9-23.4l0-176.3 86.1 202.5 4.9 0 88.6-208.2 0 186.6c-1.1 12.6-7.8 16.5-19.7 19.2l-.3 .1 0 2.7 91.9 0 0-2.7-.3-.1c-11.9-2.7-18.7-6.6-19.9-19.2l-.1-191.8 .1 0c0-16 6.7-20.4 19.9-23.4l.3-.1 0-2.7-72.2 0-67 157.4-67-157.4-77.8 0 0 2.7zM448 340.3c-25.1-7.4-43-35.1-41.2-67.8l0 0 41.1 0 0 67.8zm-6.4-135.6c2.3 0 4.4 .3 6.4 .9l0 57.4-40.2 0c1.5-33.6 13.6-57.9 33.8-58.3z"/></svg>
+
+                                </a>
+                                <a href="https://www.linkedin.com/in/marcrinemusimbi/" class="text-gray-400 hover:text-[#0A66C2] transition-colors">
+                                    <svg class="w-5 h-5" fill="#0077B5" viewBox="0 0 448 512">
+                                        <path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm5 170.2l66.5 0 0 213.8-66.5 0 0-213.8zm71.7-67.7a38.5 38.5 0 1 1 -77 0 38.5 38.5 0 1 1 77 0zM317.9 416l0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2-66.4 0z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leader 3 -->
+                <div class="group relative">
+                    <div class="relative overflow-hidden rounded-2xl shadow bg-gradient-to-br from-indigo-500 to-blue-600 p-1 transform hover:scale-105 transition-all duration-300">
+                        <div class="bg-white rounded-xl p-8 h-full">
+                            <div class="w-24 h-24 bg-gradient-to-br from-indigo-100 to-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:shadow-xl transition-shadow">
+                                <img src="/assets/Evans.jpg" class="rounded-full scale-95"></img>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 text-center mb-2">Evans Kithinji</h3>
+                            <p class="text-purple-600 font-semibold text-center mb-4">Operations Lead | Cloud Architect</p>
+                            <p class="text-gray-600 text-center text-sm leading-relaxed">
+                          Cloud Architect and Operations Lead, developing technical solutions and mentorship in the organization.
+                            </p>
+                            <div class="flex justify-center space-x-4 mt-6">
+                                <a href="https://x.com/Evans__ke" class="text-gray-400 hover:text-purple-600 transition-colors">
+                                    <svg class="w-5 h-5 text-black" viewBox="0 0 448 512">
+                                        <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/>
+                                    </svg> 
+                                </a>
+                              
+                                <a href="https://www.linkedin.com/in/evans-kithinji/" class="text-gray-400 hover:text-purple-600 transition-colors">
+                                    <svg class="w-5 h-5" fill="#0077B5" viewBox="0 0 448 512">
+                                        <path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm5 170.2l66.5 0 0 213.8-66.5 0 0-213.8zm71.7-67.7a38.5 38.5 0 1 1 -77 0 38.5 38.5 0 1 1 77 0zM317.9 416l0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2-66.4 0z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video/Webinar Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold gradient-text mb-4">Featured Webinar</h2>
+                <p class="text-gray-600 text-lg">Learn from industry experts in our monthly sessions</p>
+            </div>
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl group">
+                <div class="relative h-64 sm:h-96 md:h-124 ">
+                    <iframe class="h-full w-full object-cover"  src="https://www.youtube.com/embed/_CeDCM2zPRk?si=1HTjjgPaRWgGKcHD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <!-- <button class="absolute inset-0 flex items-center justify-center" onclick="window.open('https://youtu.be/_CeDCM2zPRk?si=fNcs9EFgLGTXknPG')">
+                    <div class="w-15 h-10 bg-[#FF0000] rounded-lg flex items-center justify-center hover:scale-110 transition-transform shadow-xl">
+                        <svg class="w-8 h-8 text-purple-600 ml-1" fill="white" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"></path>
+                        </svg>
+                    </div>
+                </button> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-block px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold mb-6">
+                JOIN THE COMMUNITY
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Ready to Level Up Your Cloud Skills?
+            </h2>
+            <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                Connect with fellow cloud enthusiasts, attend expert webinars, and gain hands-on experience with real-world projects. Join CloudForce Sky today and accelerate your journey in cloud computing.
+            </p>
+            <div class="flex flex-col  sm:flex-row gap-4 justify-center">
+                <button class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:shadow-xl transform hover:scale-105 transition-all">
+                    Join Community
+                </button>
+                <button class="bg-gray-100 text-gray-900 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-200 transition-colors">
+                    Attend Webinar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="rounded-3xl overflow-hidden shadow-xl">
+                    <div class="relative h-48 sm:h-96 bg-center bg-cover bg-[url('https://res.cloudinary.com/dwaet6cyt/image/upload/v1763218239/hologram-projector-screen-with-cloud-system-technology_53876-108503_sdee73.jpg')] ">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-white text-center p-8">
+                                <svg class="w-32 h-32 mx-auto mb-6 opacity-90 hidden lg:block" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
+                                </svg>
+                                <p class=" -mb-40 text-2xl font-bold">Cloud Computing Excellence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-">
+                    <h2 class="text-5xl font-bold mb-8 gradient-text text-start">
+                        Our Vision & Mission
+                    </h2>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-8">
+                        CloudForce Sky envisions a Kenya where cloud computing expertise is accessible to all. Our mission is to create a thriving ecosystem of cloud professionals equipped with cutting-edge skills, collaborative networks, and opportunities to transform businesses through innovative cloud solutions.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Empowering Cloud Professionals</h3>
+                                <p class="text-gray-600">Providing resources, mentorship, and certification pathways to advance careers in cloud computing.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Knowledge Sharing Community</h3>
+                                <p class="text-gray-600">Creating spaces for collaborative learning through workshops, webinars, and peer-to-peer mentoring.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Driving Business Innovation</h3>
+                                <p class="text-gray-600">Enabling members to deliver transformative cloud solutions across diverse industries and sectors.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Staying Ahead of Innovation</h3>
+                                <p class="text-gray-600">Keeping our community at the forefront of emerging cloud technologies and industry best practices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        class="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-lg hover:shadow-xl transform hover:scale-110 transition-all flex items-center justify-center z-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+    <script>
+  const buttons = document.querySelectorAll('#floating-buttons [data-button]');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent click from bubbling to document
+      const span = btn.querySelector('span');
+      // Toggle width and text visibility only on small screens
+      if (window.innerWidth < 640) {
+        btn.classList.toggle('w-auto');
+        span.classList.toggle('hidden');
+      }
+    });
+  });
+
+  // Collapse buttons when clicking outside
+  document.addEventListener('click', () => {
+    buttons.forEach(btn => {
+      if (window.innerWidth < 640) {
+        btn.classList.remove('w-auto');
+        btn.querySelector('span').classList.add('hidden');
+      }
+    });
+  });
+
+  // Optional: collapse when resizing screen
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 640) {
+      buttons.forEach(btn => {
+        btn.classList.add('w-auto');
+        btn.querySelector('span').classList.remove('hidden');
+      });
+    } else {
+      buttons.forEach(btn => {
+        btn.classList.remove('w-auto');
+        btn.querySelector('span').classList.add('hidden');
+      });
+    }
+  });
+</script>
+</body>
+
+</html>
